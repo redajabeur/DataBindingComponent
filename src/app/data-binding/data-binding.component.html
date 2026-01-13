@@ -1,0 +1,50 @@
+<div class="page">
+  <div class="outer-card">
+    <div class="inner-card">
+      <h1>Data Binding Challenge</h1>
+
+      <div class="form-row">
+        <label class="lbl">Name:</label>
+        <input class="txt" type="text" [(ngModel)]="name" />
+      </div>
+
+      <div class="form-row">
+        <label class="lbl">E-mail:</label>
+        <input class="txt" type="email" [(ngModel)]="email" />
+      </div>
+
+      <!-- Image -->
+      <img
+        class="img"
+        [src]="imageUrl"
+        [attr.width]="imgWidth"
+        [attr.height]="imgHeight"
+        [hidden]="hideImage"
+      />
+
+      <!-- Hide image checkbox (Property Binding) -->
+      <div class="check-row">
+        <input type="checkbox" [(ngModel)]="hideImage" />
+        <label>Hide Image</label>
+      </div>
+
+      <hr class="sep" />
+
+      <!-- Result box with Class Binding -->
+      <div class="result-box" [class.special]="isSpecial" [class.normal]="!isSpecial">
+        <!-- Style Binding for bold -->
+        <label class="result-title" [style.font-weight]="'bold'">Result:</label>
+
+        <p class="result-text">{{ name }}</p>
+        <p class="result-text">{{ email }}</p>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" (click)="logInput()">Log Input</button>
+        <button class="btn" (click)="toggleColor()">Toggle Color</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
